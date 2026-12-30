@@ -193,8 +193,8 @@ name: mgzhenhong/dsh-attachment-inline
 category: ui
 icon: https://raw.githubusercontent.com/mgzhenhong/dsh-attachment-inline/main/assets/icon-180.png
 description:
-  en: "Place pasted or dropped images and files, and folded long pasted text, at the caret in the DeepSeek Harness composer as inline placeholders with hover previews and configurable preview rules."
-  zh: "在 DeepSeek Harness 输入框光标处行内显示粘贴或拖入的图片与文件，以及折叠后的长粘贴文本占位符，支持悬停预览和可配置的预览规则。"
+  en: "When attachments are inserted into the composer, image or file attachments are shown as inline placeholders within the text; attachments in echoed messages are likewise shown inline as placeholders. Placeholders support hover previews and configurable preview rules. Long text pasted into the composer can also be shown as a placeholder."
+  zh: "输入框中插入附件时, 以文本间内联占位符显示图片或文件附件, 回显消息中的附件同样以占位符内联显示, 占位符支持悬停预览和可配置的预览规则。同时支持以占位符显示输入框中粘贴的长文本。"
 ```
 
 - 文件路径：`data/plugins/<owner>__<repo>.yml`（即 `data/plugins/mgzhenhong__dsh-attachment-inline.yml`）；一个 PR 只新增一个条目文件，不改动其他插件条目、不手改生成的 README；最多 3 个新增条目。
