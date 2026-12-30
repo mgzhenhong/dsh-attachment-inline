@@ -169,6 +169,28 @@ node --check client.js
 npm pack --dry-run
 ```
 
+## 发布（GitHub Actions）
+
+仓库配置了 [`.github/workflows/publish.yml`](.github/workflows/publish.yml)：推送形如 `vX.Y.Z` 的版本 tag 时，GitHub Actions 会校验 tag 与 `package.json` 的 `version` 完全一致，执行语法与打包检查，然后通过 npm Trusted Publishing（OIDC，无需 `NPM_TOKEN`）发布到 npm。普通分支 push 不会发布；同一版本若已存在于 npm，工作流会跳过发布。
+
+首次使用前，请在 npmjs.com 的 `@mgzhenhong/dsh-attachment-inline` 页面进入 **Settings → Trusted publishing**，添加 GitHub Actions：
+
+- Organization or user：`mgzhenhong`
+- Repository：`dsh-attachment-inline`
+- Workflow filename：`publish.yml`
+- Environment name：留空
+- Allowed actions：勾选 `Allow npm publish`
+
+发布新版本（以 `1.3.5` 为例）：
+
+```powershell
+npm version patch -m "Release v%s"
+git push origin main
+git push origin v1.3.5
+```
+
+按改动范围把 `patch` 换成 `minor` 或 `major`。tag（去掉前缀 `v`）必须与 `package.json` 的 `version` 一致；不要手动执行 `npm publish`。
+
 ## 许可证
 
 [MIT](LICENSE) © mgzhenhong

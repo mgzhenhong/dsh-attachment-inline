@@ -169,6 +169,28 @@ node --check client.js
 npm pack --dry-run
 ```
 
+## Releasing (GitHub Actions)
+
+The repository includes [`.github/workflows/publish.yml`](.github/workflows/publish.yml). Pushing a stable version tag in the form `vX.Y.Z` runs GitHub Actions, which verifies that the tag matches `package.json` `version` exactly, runs syntax and package checks, and publishes to npm using npm Trusted Publishing (OIDC, no `NPM_TOKEN` required). Ordinary branch pushes do not publish. If the version already exists on npm, the workflow skips publishing.
+
+Before the first automated release, open `@mgzhenhong/dsh-attachment-inline` on npmjs.com, go to **Settings → Trusted publishing**, and add a GitHub Actions publisher:
+
+- Organization or user: `mgzhenhong`
+- Repository: `dsh-attachment-inline`
+- Workflow filename: `publish.yml`
+- Environment name: leave blank
+- Allowed actions: enable `Allow npm publish`
+
+To publish a new version (using `1.3.5` as an example):
+
+```powershell
+npm version patch -m "Release v%s"
+git push origin main
+git push origin v1.3.5
+```
+
+Use `minor` or `major` instead of `patch` as appropriate. The tag (without the leading `v`) must match `package.json` `version` exactly; do not run `npm publish` manually.
+
 ## License
 
 [MIT](LICENSE) © mgzhenhong
