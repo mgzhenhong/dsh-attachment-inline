@@ -9,7 +9,7 @@
 - npm：`@mgzhenhong/dsh-attachment-inline`（public，MIT，`repository`/`homepage`/`bugs` 已指向 GitHub）。
 - 作用：DSH Web 输入框内，在光标处粘贴/拖入图片和文件时显示随文字换行的原子占位符；悬停/点击预览；可选折叠长纯文本；发送后保持文字与附件的行内顺序，并在已发送气泡显示 `图片-N` / `文件-N` 占位符；支持设置图片/文本预览规则、文本预览长度、长粘贴折叠阈值与恢复默认。
 - 纯 JavaScript，**无构建**：`client.js` 约 2480 行，单文件；`index.js` 是 Host schema；`cordis.patch.yml` 注册；`locale/` 双语文案；`docs/DETAIL*.md` 插件详情、`docs/DESIGN.md` 设计文档、`docs/DEVELOPMENT-AND-RELEASE.md` 开发与发布文档；`assets/` 脱敏截图及市场用 PNG 图标 `assets/icon-180.png`；`screenshots.json`；`icon.svg` 源图标。
-- 版本历史：1.3.0 六项体验增强；1.3.1 设置/文案修复；1.3.2 修复 Explorer 图片文件名识别；1.3.3 英文 README；1.3.4 截图隐私脱敏；后续纯文档/功能按 SemVer 递增。
+- 版本历史：1.3.0 六项体验增强；1.3.1 设置/文案修复；1.3.2 修复 Explorer 图片文件名识别；1.3.3 英文 README；1.3.4 截图隐私脱敏；1.3.5 补充设计/开发文档与市场用 PNG 图标；后续纯文档/功能按 SemVer 递增。
 - 当前 npm 发布走 GitHub Actions + Trusted Publishing（OIDC），工作流 `.github/workflows/publish.yml`，tag `vX.Y.Z` 触发，普通分支 push 不发布。**不要再把 npm token 写入仓库、日志或回复。**
 
 ## 快速命令
