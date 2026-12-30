@@ -155,10 +155,10 @@ index.js                Host-side config schema
 client.js               Web client module (composer, rendering, settings page, previews)
 cordis.patch.yml        DSH plugin registration patch
 locale/                 UI strings (en / zh)
-docs/                   Plugin detail documents (DETAIL.md / DETAIL.zh.md)
-assets/                 README and marketplace screenshots
+docs/                   Design, development/release, and plugin detail documents (DESIGN.md / DEVELOPMENT-AND-RELEASE.md / DETAIL*.md)
+assets/                 Sanitized README and marketplace screenshots, plus the PNG marketplace icon icon-180.png
 screenshots.json        Marketplace screenshot manifest
-icon.svg                Plugin icon
+icon.svg                Source plugin icon (use assets/icon-180.png for the marketplace entry)
 ```
 
 Local checks:

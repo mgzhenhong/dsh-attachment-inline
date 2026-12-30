@@ -155,10 +155,10 @@ index.js                 Host 端配置 schema
 client.js                Web 客户端模块（输入框、渲染、设置页、预览）
 cordis.patch.yml         DSH 插件注册补丁
 locale/                  界面文案（en / zh）
-docs/                    插件详情文档（DETAIL.md / DETAIL.zh.md）
-assets/                  README 与市场展示截图
+docs/                    设计、开发与发布文档，以及插件详情（DESIGN.md / DEVELOPMENT-AND-RELEASE.md / DETAIL*.md）
+assets/                  README 与市场展示截图（已脱敏），以及市场用 PNG 图标 icon-180.png
 screenshots.json         插件市场截图清单
-icon.svg                 插件图标
+icon.svg                 插件源图标（市场条目请使用 assets/icon-180.png）
 ```
 
 本地检查：
