@@ -103,6 +103,7 @@ npm pack --dry-run
 - 工作流权限：`contents: read` + `id-token: write`；用 npm Trusted Publishing（OIDC），**不要**在仓库 secrets 里配置长期 `NPM_TOKEN`。
 - 发布前执行 `node --check`、JSON 语法校验、`npm pack --dry-run`；若 npm 已存在该 `name@version` 则跳过发布（可安全重跑失败 job，但不会覆盖已存在版本）。
 - 工作流使用 `actions/checkout@v6`、`actions/setup-node@v6`、Node.js 24、ubuntu-latest。修改 workflow 版本前核对 npm 官方文档与 GitHub Actions 当前版本。
+- `actions/setup-node@v6` 配合 `registry-url` 时会注入占位 `NODE_AUTH_TOKEN=XXXXX-XXXXX-XXXXX-XXXXX`；如果发布步骤不清理它，npm 可能拿占位 token 去发布而跳过 OIDC 交换，最终返回 `E404`。因此 `Publish to npm` 步骤显式设置空字符串 `NODE_AUTH_TOKEN: ''`，强制使用 Trusted Publishing（或升级到已移除该占位值的 setup-node 版本）。
 
 ### 5.1 一次性配置：npm Trusted Publishing
 

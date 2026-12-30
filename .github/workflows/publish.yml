@@ -76,4 +76,8 @@ jobs:
 
       - name: Publish to npm
         if: steps.npm-version.outputs.exists != 'true'
+        env:
+          # setup-node@v6 injects a placeholder token when registry-url is set.
+          # Clear it so npm uses the GitHub OIDC token exchange from Trusted Publishing.
+          NODE_AUTH_TOKEN: ''
         run: npm publish --access public
