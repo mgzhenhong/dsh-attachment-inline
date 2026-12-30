@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 1
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
@@ -76,8 +76,4 @@ jobs:
 
       - name: Publish to npm
         if: steps.npm-version.outputs.exists != 'true'
-        env:
-          # setup-node@v6 injects a placeholder token when registry-url is set.
-          # Clear it so npm uses the GitHub OIDC token exchange from Trusted Publishing.
-          NODE_AUTH_TOKEN: ''
         run: npm publish --access public
