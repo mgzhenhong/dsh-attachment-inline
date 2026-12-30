@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Inline attachments",
+    "description": "Paste or drop images and files at the caret as inline references, with configurable image/text previews, long-paste text folding and a configurable text preview limit.",
+    "detail": "docs/DETAIL.md"
+  }
+}
