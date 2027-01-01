@@ -55,7 +55,7 @@ npm pack --dry-run
 - 用临时测试 profile 时，改完记得还原 `package.json` 变更、删除临时 junction/复制文件、停止本地测试服务与浏览器调试进程。
 - 需要测试设置页保存/恢复默认时，要使用**可写**的 profile bundle；只读 overlay/`--patch` 会导致表单不可写，这是环境问题不是插件保存逻辑问题。
 - 更新轮子/重装后如果页面是 BFCache 恢复的，WebSocket 可能失效；用全新标签页或新 target 验证。自动化控制浏览器时固定视口（如 CDP `Emulation.setDeviceMetricsOverride`），否则多个 composer card 会选错。
-- 按市场贡献指南，某些 DSH/`pnpm` 版本用 `dsh plugin add <pkg>` 可能跳过发布未满 24h 的版本；要立即验证刚发布的版本，请显式指定版本：`dsh plugin add @mgzhenhong/dsh-attachment-inline@1.3.5`。
+- 按市场贡献指南，某些 DSH/`pnpm` 版本用 `dsh plugin add <pkg>` 可能跳过发布未满 24h 的版本；要立即验证刚发布的版本，请显式指定版本：`dsh plugin add @mgzhenhong/dsh-attachment-inline@1.3.6`。
 
 ### 3.2 手工测试清单
 
@@ -71,6 +71,7 @@ npm pack --dry-run
 8. **设置页**：修改图片规则/文本规则/预览长度/长粘贴开关与阈值 → 保存 → 刷新后仍生效；撤销修改；单框恢复默认；全部恢复默认需确认且清除已保存值；重叠规则按图片优先；旧默认自动迁移不显示“用户已自定义”。
 9. **默认格式**：新增的 `ico` 图片、`php` 文本（含对应 MIME）在预览规则中生效；老版本升级后默认规则包含它们。
 10. **回退路径**：打开含占位符草稿后刷新/关闭，再尝试预览陈旧 token 不崩溃；已发送普通文件仅信息弹层不读取正文。
+11. **全选/部分选区后粘贴（v1.3.6 回归点）**：草稿已有文字或占位符时，先 `Ctrl+A` 全选，再粘贴位图、普通文件或折叠文本；原草稿必须被完全替换，只保留新粘贴的内容与占位符。选中部分文字后粘贴只替换选中部分；折叠光标时仍在光标处插入且保留原有前后文字（见 §3.3 的选区接口）。
 
 ### 3.3 DSH 内部接口回归重点
 
@@ -123,7 +124,7 @@ npm pack --dry-run
 
 1. 功能、文档、截图、`locale/`、`docs/DETAIL*.md` 已同步；README 与 README.en.md 的版本示例按需更新。
 2. 如需新截图，确保截图脱敏（见第 6 节）并更新 `screenshots.json`（1–8 张，路径相对于仓库根目录）。
-3. 更新 `package.json` 的 `version`（例如 `1.3.5`）；在 `README` 的示例中若用具体版本号，可保持通用或同步调整。
+3. 更新 `package.json` 的 `version`（例如 `1.3.6`）；在 `README` 的示例中若用具体版本号，可保持通用或同步调整。
 4. 运行第 2 节全部检查，确认 `npm pack --dry-run` 清单与体积正常。
 5. 提交到 `main`：
 
@@ -131,23 +132,23 @@ npm pack --dry-run
 git status
 git diff
 git add ...
-git commit -m "Release v1.3.5: <summary>"
+git commit -m "Release v1.3.6: <summary>"
 ```
 
-6. 用 `npm version patch -m "Release v%s"` 创建版本提交与 `v1.3.5` tag（或手动 `git tag -a v1.3.5 -m "v1.3.5"`），再推送：
+6. 用 `npm version patch -m "Release v%s"` 创建版本提交与 `v1.3.6` tag（或手动 `git tag -a v1.3.6 -m "v1.3.6"`），再推送：
 
 ```powershell
 git push origin main
-git push origin v1.3.5
+git push origin v1.3.6
 ```
 
-> 注意：`npm version` 会修改 `package.json`/`package-lock.json`（如有）并创建 commit+tag；使用前确认工作区干净且 tag 未存在。tag 必须是 `v1.3.5` 这种格式，不能是 `1.3.5`、`v1.3` 或 `v1.3.5-beta.1`（workflow 正则只接受稳定 `vX.Y.Z`）。
+> 注意：`npm version` 会修改 `package.json`/`package-lock.json`（如有）并创建 commit+tag；使用前确认工作区干净且 tag 未存在。tag 必须是 `v1.3.6` 这种格式，不能是 `1.3.6`、`v1.3` 或 `v1.3.6-beta.1`（workflow 正则只接受稳定 `vX.Y.Z`）。
 
 7. 查看 GitHub Actions → **Publish to npm** 的这次运行；成功后确认：
 
 ```powershell
-npm view @mgzhenhong/dsh-attachment-inline@1.3.5 version dist.shasum dist.tarball --registry=https://registry.npmjs.org/
-npm pack @mgzhenhong/dsh-attachment-inline@1.3.5 --registry=https://registry.npmjs.org/
+npm view @mgzhenhong/dsh-attachment-inline@1.3.6 version dist.shasum dist.tarball --registry=https://registry.npmjs.org/
+npm pack @mgzhenhong/dsh-attachment-inline@1.3.6 --registry=https://registry.npmjs.org/
 ```
 
 如果 `npm view` 刚发布后短暂 404，是 registry 传播延迟，等待几分钟再试；不要重复改版本重发。若发布已成功、只是 workflow 后续步骤失败，不要手动 `npm publish` 同一版本（会版本冲突）；修复 workflow 后，已发布版本复查即可。

@@ -4,7 +4,7 @@ This plugin adds caret-positioned images, ordinary files and long pasted text to
 
 ## What it does
 
-- Paste a copied bitmap (`Ctrl+V` / `Cmd+V`) while the caret is inside a composer. The image becomes an inline chip at the caret instead of a card above the text, and is labelled “Pasted image-N” in cumulative order within the current input; deleting a chip does not roll the number back, and a successful send resets the next input to 1. Images and other files pasted as files from Explorer, or dropped from Explorer, keep their original file name.
+- Paste a copied bitmap (`Ctrl+V` / `Cmd+V`) while the caret is inside a composer. The image becomes an inline chip at the caret instead of a card above the text, and is labelled “Pasted image-N” in cumulative order within the current input; deleting a chip does not roll the number back, and a successful send resets the next input to 1. Images and other files pasted as files from Explorer, or dropped from Explorer, keep their original file name. If text or chips are selected when you paste, the pasted content replaces the selection; selecting all and pasting replaces the whole draft instead of appending to it.
 - Drag one or more images or ordinary files from Explorer and drop them onto a composer. The chips are inserted at the drop position.
 - Images use a picture icon; ordinary files use a document icon with the file name.
 - Hover an inline chip to show a fixed-size preview beside it without changing the composer layout. Images show a thumbnail; files show their name and size; pasted text shows its full contents. The preview stays open briefly while the pointer moves from the chip onto it.

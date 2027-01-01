@@ -145,6 +145,7 @@ START_MARK + 段0 + ATTACH_MARK, 附件0, 段1 + ATTACH_MARK, 附件1, 段2
    - 只有**粘贴且被识别为剪贴板位图**的图片重命名为 `粘贴图片-N` / `Pasted image-N`；Explorer 复制的文件、拖入文件保留原名；
    - 记录 `inlineInfo`、构建引用，先 `shell.addFiles(refs, ids)` 成功后再 `shell.removeAttachment(id)` 移除原生附件栏卡片；失败时回滚本次序号并释放草稿附件。
 6. `insertPastedText` 不创建 DSH 附件，只生成 `pasted-N-<session>` 合成 ID 并调用 `shell.addReferences([ref])`；失败回滚文本计数器。
+7. **选区替换**：DSH 的 `shell.addFiles` / `shell.addReferences` 只会把引用插入到当前选区之后，不会替换选区。因此二者在插入前都先经过 `clearSelectedDraftRange(shell)`：用 `shell.draftEditor.caretSpan()` 读取当前选区，若 `span.end > span.start` 则调用 `shell.draftEditor.replaceText({ start: span.start, end: span.end }, '')` 清空选中内容；折叠光标或没有 `caretSpan` 时保持原行为。shell 明确不可插入（`canInsertReferences() === false`）、选区读取/替换失败时不插入，并沿用原有的序号回退与草稿附件释放逻辑。这样全选后粘贴会清空整个草稿再插入，普通光标位置仍是在光标处插入。
 
 #### 置灰/布局说明
 

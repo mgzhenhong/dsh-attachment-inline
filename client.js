@@ -1569,12 +1569,36 @@ window.__ModuleLoader__.load({
           return next;
         }
 
+        // DSH's addFiles/addReferences insert after the retained selection instead
+        // of replacing it. Match a normal paste by clearing a non-collapsed
+        // selection first, while leaving an ordinary caret untouched.
+        function clearSelectedDraftRange(shell) {
+          const runtime = shell && shell.draftEditor;
+          if (!runtime || typeof runtime.caretSpan !== 'function') return true;
+          let span;
+          try {
+            span = runtime.caretSpan();
+          } catch (error) {
+            console.warn('[dsh-attachment-inline] cannot read draft selection', error);
+            return false;
+          }
+          if (!span || !Number.isFinite(span.start) || !Number.isFinite(span.end) || span.end <= span.start) return true;
+          if (typeof runtime.replaceText !== 'function') return false;
+          try {
+            return !!runtime.replaceText({ start: span.start, end: span.end }, '');
+          } catch (error) {
+            console.warn('[dsh-attachment-inline] cannot replace selected draft text', error);
+            return false;
+          }
+        }
+
         async function insertFiles(card, files, origin, renameClipboardImage) {
           if (!conversation || !files || files.length === 0) return false;
           const found = shellForCard(card);
           if (!found) return false;
           const { sessionId, shell } = found;
           if (typeof shell.addFiles !== 'function' || typeof shell.removeAttachment !== 'function') return false;
+          if (typeof shell.canInsertReferences === 'function' && !shell.canInsertReferences()) return false;
           let drafts;
           try {
             drafts = conversation.createDrafts(sessionId, files, true);
@@ -1613,10 +1637,12 @@ window.__ModuleLoader__.load({
           }
           if (ids.length === 0) return false;
           let inserted = false;
-          try {
-            inserted = shell.addFiles(refs, ids);
-          } catch (error) {
-            console.warn('[dsh-attachment-inline] cannot insert references', error);
+          if (clearSelectedDraftRange(shell)) {
+            try {
+              inserted = shell.addFiles(refs, ids);
+            } catch (error) {
+              console.warn('[dsh-attachment-inline] cannot insert references', error);
+            }
           }
           if (!inserted) {
             if (imageNumberBefore !== null && Number(imageCounters.get(sessionId)) === usedImageNumber) {
@@ -1641,6 +1667,7 @@ window.__ModuleLoader__.load({
           if (!found) return false;
           const { sessionId, shell } = found;
           if (typeof shell.addReferences !== 'function') return false;
+          if (typeof shell.canInsertReferences === 'function' && !shell.canInsertReferences()) return false;
           const number = nextPastedTextNumber(sessionId);
           const sessionPart = String(sessionId).replace(/[^0-9a-zA-Z_-]/g, '_').slice(0, 64);
           const id = 'pasted-' + number + '-' + (sessionPart || 'session');
@@ -1661,16 +1688,18 @@ window.__ModuleLoader__.load({
           inlineInfo.set(id, info);
           tracked.set(id, { sessionId, pasted: true });
           let inserted = false;
-          try {
-            inserted = shell.addReferences([{
-              source: SOURCE,
-              ref: id,
-              label,
-              appearance: 'file',
-              clipboardText: tokenFor(id),
-            }]);
-          } catch (error) {
-            console.warn('[dsh-attachment-inline] cannot insert pasted text', error);
+          if (clearSelectedDraftRange(shell)) {
+            try {
+              inserted = shell.addReferences([{
+                source: SOURCE,
+                ref: id,
+                label,
+                appearance: 'file',
+                clipboardText: tokenFor(id),
+              }]);
+            } catch (error) {
+              console.warn('[dsh-attachment-inline] cannot insert pasted text', error);
+            }
           }
           if (!inserted) {
             if (Number(textCounters.get(sessionId)) === number) {

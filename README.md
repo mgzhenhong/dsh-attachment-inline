@@ -181,12 +181,12 @@ npm pack --dry-run
 - Environment name：留空
 - Allowed actions：勾选 `Allow npm publish`
 
-发布新版本（以 `1.3.5` 为例）：
+发布新版本（以 `1.3.6` 为例）：
 
 ```powershell
 npm version patch -m "Release v%s"
 git push origin main
-git push origin v1.3.5
+git push origin v1.3.6
 ```
 
 按改动范围把 `patch` 换成 `minor` 或 `major`。tag（去掉前缀 `v`）必须与 `package.json` 的 `version` 一致；不要手动执行 `npm publish`。

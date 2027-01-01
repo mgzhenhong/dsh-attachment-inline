@@ -181,12 +181,12 @@ Before the first automated release, open `@mgzhenhong/dsh-attachment-inline` on 
 - Environment name: leave blank
 - Allowed actions: enable `Allow npm publish`
 
-To publish a new version (using `1.3.5` as an example):
+To publish a new version (using `1.3.6` as an example):
 
 ```powershell
 npm version patch -m "Release v%s"
 git push origin main
-git push origin v1.3.5
+git push origin v1.3.6
 ```
 
 Use `minor` or `major` instead of `patch` as appropriate. The tag (without the leading `v`) must match `package.json` `version` exactly; do not run `npm publish` manually.
