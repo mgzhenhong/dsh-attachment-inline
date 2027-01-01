@@ -70,15 +70,15 @@ https://github.com/mgzhenhong/dsh-attachment-inline
 
 ### 占位符交互
 
-| 操作 | 效果 |
-| --- | --- |
-| 鼠标悬停 | 显示缩略图或文本/文件信息浮层，不改变输入框布局 |
-| 单击图片占位符或悬停缩略图 | 等比例查看原图 |
-| 单击文本类文件 | 尝试读取文件正文（受文本预览长度限制） |
-| 单击“粘贴文本-N” | 查看完整粘贴文本（无长度限制） |
-| 右键“粘贴文本-N” | “展开为普通文本” |
-| 键盘聚焦占位符后按 `Enter` / `Space` | 打开对应预览 |
-| `Esc` 或点击遮罩 | 关闭查看器 |
+| 操作                          | 效果                       |
+| --------------------------- | ------------------------ |
+| 鼠标悬停                        | 显示缩略图或文本/文件信息浮层，不改变输入框布局 |
+| 单击图片占位符或悬停缩略图               | 等比例查看原图                  |
+| 单击文本类文件                     | 尝试读取文件正文（受文本预览长度限制）      |
+| 单击“粘贴文本-N”                  | 查看完整粘贴文本（无长度限制）          |
+| 右键“粘贴文本-N”                  | “展开为普通文本”                |
+| 键盘聚焦占位符后按 `Enter` / `Space` | 打开对应预览                   |
+| `Esc` 或点击遮罩                 | 关闭查看器                    |
 
 发送消息后，图片和文件在对话气泡中仍按原始顺序显示，但使用紧凑的“图片-N / 文件-N”占位符；图片悬停显示缩略图，点击可查看原图；文件悬停显示原文件名、扩展名和大小，点击查看文件信息。
 
@@ -145,51 +145,6 @@ application/x-php
 - 浏览器粘贴事件不会暴露 Windows 原生剪贴板格式（文件列表还是位图）。插件区分“复制的图片文件”和“复制的位图”时，仅在单个图片不带 `text/uri-list`、文件名是浏览器生成的通用名（如 `image.png`、`blob.png`）且 `lastModified` 不是旧时间时，才按剪贴板位图处理。恰好名为 `image.png` 且在最近 10 秒内修改过的磁盘文件仍可能被误判为剪贴板位图。
 - 等待发送队列（Agent 处理中再次发送）里的消息由 DSH 原生界面管理；带图片或文件的消息只能删除、不能编辑，这是 DSH 当前仅支持编辑纯文本队列消息的限制，不是本插件添加的限制。
 - 普通文件预览长度可配置，但粘贴文本全量预览不受 KB 限制。
-
-## 开发
-
-仓库内是运行所需的纯 JavaScript 产物，不需要构建：
-
-```text
-index.js                 Host 端配置 schema
-client.js                Web 客户端模块（输入框、渲染、设置页、预览）
-cordis.patch.yml         DSH 插件注册补丁
-locale/                  界面文案（en / zh）
-docs/                    设计、开发与发布文档，以及插件详情（DESIGN.md / DEVELOPMENT-AND-RELEASE.md / DETAIL*.md）
-assets/                  README 与市场展示截图（已脱敏），以及市场用 PNG 图标 icon-180.png
-screenshots.json         插件市场截图清单
-icon.svg                 插件源图标（市场条目请使用 assets/icon-180.png）
-```
-
-本地检查：
-
-```powershell
-node --check index.js
-node --check client.js
-npm pack --dry-run
-```
-
-## 发布（GitHub Actions）
-
-仓库配置了 [`.github/workflows/publish.yml`](.github/workflows/publish.yml)：推送形如 `vX.Y.Z` 的版本 tag 时，GitHub Actions 会校验 tag 与 `package.json` 的 `version` 完全一致，执行语法与打包检查，然后通过 npm Trusted Publishing（OIDC，无需 `NPM_TOKEN`）发布到 npm。普通分支 push 不会发布；同一版本若已存在于 npm，工作流会跳过发布。
-
-首次使用前，请在 npmjs.com 的 `@mgzhenhong/dsh-attachment-inline` 页面进入 **Settings → Trusted publishing**，添加 GitHub Actions：
-
-- Organization or user：`mgzhenhong`
-- Repository：`dsh-attachment-inline`
-- Workflow filename：`publish.yml`
-- Environment name：留空
-- Allowed actions：勾选 `Allow npm publish`
-
-发布新版本（以 `1.3.6` 为例）：
-
-```powershell
-npm version patch -m "Release v%s"
-git push origin main
-git push origin v1.3.6
-```
-
-按改动范围把 `patch` 换成 `minor` 或 `major`。tag（去掉前缀 `v`）必须与 `package.json` 的 `version` 一致；不要手动执行 `npm publish`。
 
 ## 许可证
 

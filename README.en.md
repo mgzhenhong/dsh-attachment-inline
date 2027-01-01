@@ -70,15 +70,15 @@ The DSH Web client must satisfy `^0.4.0-rc.2` (see `engines.dsh` in `package.jso
 
 ### Placeholder interactions
 
-| Action | Result |
-| --- | --- |
-| Hover with the mouse | Shows a thumbnail or a text/file information overlay without changing the composer layout |
-| Click an image placeholder or its hover thumbnail | Views the original image scaled to fit |
-| Click a text-like file placeholder | Attempts to read the file body (subject to the text preview length limit) |
-| Click `Pasted text-N` | Shows the complete pasted text (no length limit) |
-| Right-click `Pasted text-N` | **Expand to plain text** |
-| Focus a placeholder and press `Enter` / `Space` | Opens the corresponding preview |
-| Press `Esc` or click the backdrop | Closes the viewer |
+| Action                                            | Result                                                                                    |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Hover with the mouse                              | Shows a thumbnail or a text/file information overlay without changing the composer layout |
+| Click an image placeholder or its hover thumbnail | Views the original image scaled to fit                                                    |
+| Click a text-like file placeholder                | Attempts to read the file body (subject to the text preview length limit)                 |
+| Click `Pasted text-N`                             | Shows the complete pasted text (no length limit)                                          |
+| Right-click `Pasted text-N`                       | **Expand to plain text**                                                                  |
+| Focus a placeholder and press `Enter` / `Space`   | Opens the corresponding preview                                                           |
+| Press `Esc` or click the backdrop                 | Closes the viewer                                                                         |
 
 After a message is sent, images and files keep their original order in the conversation bubble but use compact `Image-N` / `File-N` placeholders. Hovering an image shows a thumbnail and clicking opens the original; hovering a file shows its original filename, extension, and size, and clicking shows file information.
 
@@ -145,51 +145,6 @@ If an older version saved the old default rules without the user modifying them,
 - Browser paste events do not expose Windows native clipboard formats (whether the clipboard contains a file list or a bitmap). To distinguish a copied image file from a copied bitmap, the plugin treats an image as a clipboard bitmap only when: it is a single image without `text/uri-list`, its filename is a browser-generated generic name (such as `image.png` or `blob.png`), and its `lastModified` is not old. A real disk file that happens to be named `image.png` and was modified within the last 10 seconds may still be mistaken for a clipboard bitmap.
 - Messages in the pending-send queue (sent again while the agent is processing) are managed by DSH's native UI; messages containing images or files can only be deleted, not edited. This is a DSH limitation — queued messages currently only support plain-text editing — and is not a restriction added by this plugin.
 - Ordinary file preview length is configurable, but pasted-text full previews are not subject to the KB limit.
-
-## Development
-
-The repository contains the plain JavaScript artifacts needed at runtime; no build step is required:
-
-```text
-index.js                Host-side config schema
-client.js               Web client module (composer, rendering, settings page, previews)
-cordis.patch.yml        DSH plugin registration patch
-locale/                 UI strings (en / zh)
-docs/                   Design, development/release, and plugin detail documents (DESIGN.md / DEVELOPMENT-AND-RELEASE.md / DETAIL*.md)
-assets/                 Sanitized README and marketplace screenshots, plus the PNG marketplace icon icon-180.png
-screenshots.json        Marketplace screenshot manifest
-icon.svg                Source plugin icon (use assets/icon-180.png for the marketplace entry)
-```
-
-Local checks:
-
-```powershell
-node --check index.js
-node --check client.js
-npm pack --dry-run
-```
-
-## Releasing (GitHub Actions)
-
-The repository includes [`.github/workflows/publish.yml`](.github/workflows/publish.yml). Pushing a stable version tag in the form `vX.Y.Z` runs GitHub Actions, which verifies that the tag matches `package.json` `version` exactly, runs syntax and package checks, and publishes to npm using npm Trusted Publishing (OIDC, no `NPM_TOKEN` required). Ordinary branch pushes do not publish. If the version already exists on npm, the workflow skips publishing.
-
-Before the first automated release, open `@mgzhenhong/dsh-attachment-inline` on npmjs.com, go to **Settings → Trusted publishing**, and add a GitHub Actions publisher:
-
-- Organization or user: `mgzhenhong`
-- Repository: `dsh-attachment-inline`
-- Workflow filename: `publish.yml`
-- Environment name: leave blank
-- Allowed actions: enable `Allow npm publish`
-
-To publish a new version (using `1.3.6` as an example):
-
-```powershell
-npm version patch -m "Release v%s"
-git push origin main
-git push origin v1.3.6
-```
-
-Use `minor` or `major` instead of `patch` as appropriate. The tag (without the leading `v`) must match `package.json` `version` exactly; do not run `npm publish` manually.
 
 ## License
 

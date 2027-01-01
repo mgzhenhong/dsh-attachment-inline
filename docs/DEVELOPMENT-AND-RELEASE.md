@@ -237,7 +237,7 @@ description:
 
 ## 9. 文档地图
 
-- [README.md](../README.md) / [README.en.md](../README.en.md)：面向用户（功能、截图、安装、设置、已知限制、开发与发布摘要）。
+- [README.md](../README.md) / [README.en.md](../README.en.md)：面向用户（功能、截图、安装、设置、已知限制）。
 - [docs/DETAIL.zh.md](DETAIL.zh.md) / [docs/DETAIL.md](DETAIL.md)：插件市场/详情页的完整用户说明。
 - [docs/DESIGN.md](DESIGN.md)：架构、协议、实现取舍。
 - 本文档：开发、测试、发布、市场、排障。
